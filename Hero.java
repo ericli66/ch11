@@ -3,12 +3,12 @@ public class Hero {
     private int maxHp, Hp, power;
     private String name;
 
-    public Hero(String name, int maxHp, int power) {
-        Hp = maxHp;
-        maxHp = maxHp;
+    public Hero(String n, int mHp, int p) {
+        Hp = mHp;
+        maxHp = mHp;
         heroCount++;
-        name = name;
-        power = power;
+        name = n;
+        power = p;
     }
 
     public String getName() {
@@ -40,17 +40,17 @@ public class Hero {
     }
 
     public void heal(int amount) {
-        if (isDefeated()) {
-            if (maxHp - amount >= amount) {
-                Hp = Hp + amount;
-            } else {
+        if (!isDefeated()) {
+            if (Hp + amount >= maxHp) {
                 Hp = maxHp;
+            } else {
+                Hp += amount;
             }
         }
     }
 
     public boolean attack(Hero target) { 
-		if(target.isDefeated() || isDefeated() || target.equals(getName())) return false;
+		if(target.isDefeated() || isDefeated() || target.getName().equals(name)) return false;
 		
 		target.takeDamage(power);
 		return true;
