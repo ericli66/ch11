@@ -1,3 +1,6 @@
+//I infered that the count can't be bigger than the max the 3/3 give it away
+//because each clickcounter object needs to keep track of its own count independently
+
 public class ClickCounter {
 	private int count, max;
 	
